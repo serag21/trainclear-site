@@ -14,7 +14,7 @@
 :root{
   --bg:#07070a; --surface:#0d0d11; --surface-2:#111115; --border:#1a1a22;
   --border-2:#232330; --amber:#f08014; --amber-bright:#ffaa40;
-  --text-primary:#eeeae2; --text-secondary:#9a9aaa; --text-muted:#54545e;
+  --text-primary:#eeeae2; --text-secondary:#9a9aaa; --text-muted:#868692;
   --red:#e04040;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -23,6 +23,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-prim
   -webkit-font-smoothing:antialiased;line-height:1.7}
 a{color:var(--amber);text-decoration:none}
 a:hover{text-decoration:underline}
+/* links inside text need more than colour to stand out (WCAG 1.4.1) */
+main p a,main li a,main td a{text-decoration:underline;text-underline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:300;background:var(--amber);color:#07070a;
+  padding:10px 16px;border-radius:8px;font-weight:700}
+.skip:focus{left:12px}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px}
 nav{position:sticky;top:0;z-index:50;background:rgba(7,7,10,.85);backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
@@ -35,6 +40,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(7,7,10,.85);backdrop-filter
 .brand span{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;
   color:var(--text-primary)}
 .nav-link{font-size:13px;color:var(--text-secondary)}
+main:focus{outline:none}
 main{max-width:820px;margin:0 auto;padding:56px 24px 80px}
 .label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.17em;
   text-transform:uppercase;color:var(--amber)}
@@ -67,6 +73,7 @@ footer a{color:var(--text-muted);text-decoration:underline}
 </style>
 </head>
 <body>
+<a href="#main" class="skip">Skip to main content</a>
 
 <nav>
   <div class="nav-inner">
@@ -75,7 +82,7 @@ footer a{color:var(--text-muted);text-decoration:underline}
   </div>
 </nav>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="label">Legal</div>
   <h1>Terms of Service</h1>
   <p class="meta">Effective: October 6, 2026 · Last updated: December 14, 2026</p>

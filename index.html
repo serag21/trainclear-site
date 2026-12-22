@@ -22,7 +22,7 @@
   --surface-3:#17171c; --border:#1a1a22; --border-2:#232330;
   --amber:#f08014; --amber-dim:#9b5510; --amber-bright:#ffaa40;
   --amber-glow:rgba(240,128,20,.14); --amber-glow-soft:rgba(240,128,20,.06);
-  --text-primary:#eeeae2; --text-secondary:#8a8a9a; --text-muted:#54545e;
+  --text-primary:#eeeae2; --text-secondary:#a2a2b0; --text-muted:#868692;
   --red:#e04040; --red-dim:rgba(224,64,64,.14);
   --green:#2ec06a; --green-dim:rgba(46,192,106,.13);
   --blue:#3d8bfd; --blue-dim:rgba(61,139,253,.13);
@@ -38,6 +38,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-prim
 h1,h2,h3,h4{font-family:'Syne',sans-serif;letter-spacing:-.03em}
 a,button{cursor:pointer}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px}
+
+.skip{position:absolute;left:-9999px;top:8px;z-index:300;background:var(--amber);color:#07070a;
+  padding:10px 16px;border-radius:8px;font-weight:700}
+.skip:focus{left:12px}
+main:focus{outline:none}
 
 /* ── Utility type ───────────────────────────────── */
 .label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.17em;
@@ -169,7 +174,7 @@ nav{background:rgba(7,7,10,.82);backdrop-filter:blur(18px);
 .phone-tabbar{display:flex;justify-content:space-around;align-items:center;
   background:#101014;border-top:1px solid #222;padding:10px 6px 16px}
 .ptab{display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-size:9px;color:#5a5a64}
+  font-size:9px;color:#8c8c98}
 .ptab.active{color:var(--blue)}
 .ps-fade{transition:opacity .45s}
 .ps-fade.out{opacity:0}
@@ -254,7 +259,7 @@ nav{background:rgba(7,7,10,.82);backdrop-filter:blur(18px);
 .fusion-svg-wrap.in .fpath{stroke-dashoffset:0}
 .fsrc-box{fill:var(--surface-2);stroke:#232330;rx:9}
 .fsrc-txt{font-family:'Space Mono',monospace;font-size:10.5px;fill:#8a8a9a;letter-spacing:.06em}
-.fsrc-sub{font-family:'DM Sans',sans-serif;font-size:8.5px;fill:#54545e}
+.fsrc-sub{font-family:'DM Sans',sans-serif;font-size:8.5px;fill:#868692}
 .fusion-mobile{display:none}
 @media(max-width:640px){
   .fusion-svg-wrap{display:none}
@@ -365,6 +370,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
   font-family:'DM Sans',sans-serif;font-size:14px;outline:none;
   transition:border-color .18s;-webkit-appearance:none}
 .input-field:focus{border-color:var(--amber-dim)}
+/* keep a visible keyboard-focus ring: the rules above set outline:none */
+.input-field:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .input-field::placeholder{color:var(--text-muted)}
 .input-field.err{border-color:var(--red)}
 
@@ -393,6 +400,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
   .calc-grid{grid-template-columns:1fr!important}
 }
 
+/* ── Pause button (WCAG 2.2.2) ──────────────────── */
+.motion-btn{background:none;border:1px solid var(--border-2);border-radius:8px;padding:7px 12px;
+  font:500 12px 'DM Sans',sans-serif;color:var(--text-secondary);margin-top:22px}
+.motion-btn:hover{color:var(--text-primary);border-color:var(--amber-dim)}
+html.paused *,html.paused *::before,html.paused *::after{animation-play-state:paused!important}
+
 /* ── Reduced motion ─────────────────────────────── */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -405,6 +418,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
 </style>
 </head>
 <body>
+<a href="#main" class="skip">Skip to main content</a>
 
 <div id="scroll-progress"></div>
 
@@ -412,7 +426,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
 <nav style="position:fixed;top:0;left:0;right:0;z-index:50">
   <div style="max-width:1120px;margin:0 auto;padding:0 24px">
     <div style="display:flex;align-items:center;justify-content:space-between;height:60px">
-      <a href="#" style="display:flex;align-items:center;gap:9px;text-decoration:none">
+      <a href="#" aria-label="TrainClear, back to top" style="display:flex;align-items:center;gap:9px;text-decoration:none">
         <span class="signal-dot"></span>
         <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;
           color:var(--text-primary);letter-spacing:-.02em">TrainClear</span>
@@ -434,6 +448,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
 </nav>
 
 
+<main id="main" tabindex="-1">
 <!-- ═══════ HERO ══════════════════════════════════ -->
 <section class="grid-bg" id="hero" style="min-height:100vh;display:flex;align-items:center;
   padding:104px 24px 64px;position:relative;background-color:var(--bg);overflow:hidden">
@@ -485,10 +500,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
         <div class="hero-stat"><div class="n">24/7</div>
           <div class="l">always listening</div></div>
       </div>
+      <button type="button" class="motion-btn" id="motion-btn" onclick="toggleMotion()">Pause animations</button>
     </div>
 
     <!-- Phone -->
-    <div class="phone-scene" id="phone-scene">
+    <div class="phone-scene" id="phone-scene" role="img"
+      aria-label="Example of the TrainClear app: a map of Portland crossings with one crossing's status shown below it">
       <!-- floating signal chips -->
       <div class="float-chip" data-depth="18" style="top:6%;left:-6%">
         <span class="fc-dot" style="background:var(--amber)"></span>RAILROAD RADIO
@@ -980,7 +997,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
         </div>
       </div>
 
-      <div id="map"></div>
+      <div id="map" role="region" aria-label="Map of the 13 crossings TrainClear shows"></div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;
         margin-top:12px;flex-wrap:wrap;gap:10px">
@@ -1021,13 +1038,13 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
       <div style="margin-bottom:26px">
         <div style="font-size:12px;font-weight:500;color:var(--text-muted);
           margin-bottom:11px">Select crossing</div>
-        <div class="calc-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
-          <button id="cbtn-se-div-7"   class="corr-btn active" onclick="selectCorr('se-div-7')">SE Division &amp; 7th</button>
-          <button id="cbtn-se-12th"    class="corr-btn"        onclick="selectCorr('se-12th')">SE 12th Ave</button>
-          <button id="cbtn-se-madison" class="corr-btn"        onclick="selectCorr('se-madison')">SE Madison &amp; 12th</button>
-          <button id="cbtn-se-powell"  class="corr-btn"        onclick="selectCorr('se-powell')">SE Powell Blvd</button>
-          <button id="cbtn-nw-naito"   class="corr-btn"        onclick="selectCorr('nw-naito')">NW Naito Pkwy</button>
-          <button id="cbtn-nw-15th"    class="corr-btn"        onclick="selectCorr('nw-15th')">NW 15th Ave</button>
+        <div class="calc-grid" role="group" aria-label="Select crossing" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+          <button id="cbtn-se-div-7"   class="corr-btn active" aria-pressed="true" onclick="selectCorr('se-div-7')">SE Division &amp; 7th</button>
+          <button id="cbtn-se-12th"    class="corr-btn" aria-pressed="false"        onclick="selectCorr('se-12th')">SE 12th Ave</button>
+          <button id="cbtn-se-madison" class="corr-btn" aria-pressed="false"        onclick="selectCorr('se-madison')">SE Madison &amp; 12th</button>
+          <button id="cbtn-se-powell"  class="corr-btn" aria-pressed="false"        onclick="selectCorr('se-powell')">SE Powell Blvd</button>
+          <button id="cbtn-nw-naito"   class="corr-btn" aria-pressed="false"        onclick="selectCorr('nw-naito')">NW Naito Pkwy</button>
+          <button id="cbtn-nw-15th"    class="corr-btn" aria-pressed="false"        onclick="selectCorr('nw-15th')">NW 15th Ave</button>
         </div>
       </div>
 
@@ -1138,7 +1155,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
         <span class="label" style="font-size:9.5px">Your year at the crossing</span>
         <span class="mono" style="font-size:10px;color:var(--text-muted)">Each cell = 1 workday</span>
       </div>
-      <div class="cal-wrap">
+      <div class="cal-wrap" tabindex="0" role="region" aria-label="Year calendar: estimated workdays with a blocked crossing">
         <div id="month-labels" style="display:flex;gap:3px;margin-bottom:4px;width:max-content"></div>
         <div class="cal-grid" id="cal-grid"></div>
       </div>
@@ -1337,6 +1354,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
 </section>
 
 
+</main>
+
 <!-- ═══════ FOOTER ═════════════════════════════════ -->
 <footer style="border-top:1px solid var(--border);padding:48px 24px 36px">
   <div style="max-width:1020px;margin:0 auto">
@@ -1384,7 +1403,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
 
 
 <!-- ═══════ MODAL ═════════════════════════════════ -->
-<div class="modal-bg" id="modal-beta" onclick="outsideClose(event,'beta')">
+<div class="modal-bg" id="modal-beta" inert onclick="outsideClose(event,'beta')">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="beta-title">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px">
       <div>
@@ -1428,7 +1447,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
         <a href="privacy.html" style="color:var(--text-muted);text-decoration:underline">Privacy Policy</a>.
       </p>
     </div>
-    <div id="beta-success" style="display:none;text-align:center;padding:18px 0 6px">
+    <div id="beta-success" tabindex="-1" role="status" style="display:none;text-align:center;padding:18px 0 6px">
       <span class="signal-dot" style="width:16px;height:16px;display:block;margin:0 auto 16px"></span>
       <h4 style="font-size:1.3rem;font-weight:700;
         color:var(--text-primary);margin-bottom:8px">You're on the list.</h4>
@@ -1558,6 +1577,7 @@ function applySim(s) {
 applySim(SIM_STATES[0]);
 if (!REDUCED) {
   setInterval(() => {
+    if (motionPaused) return;
     simIdx = (simIdx + 1) % SIM_STATES.length;
     const body = $('sim-body');
     body.classList.add('out');
@@ -1584,6 +1604,7 @@ function startTimer() {
   if (timerActive || REDUCED) return;
   timerActive = true;
   setInterval(() => {
+    if (motionPaused) return;
     timerSec++;
     const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
     const s = String(timerSec % 60).padStart(2, '0');
@@ -1793,6 +1814,7 @@ function selectCorr(id) {
   selectedCorr = id;
   document.querySelectorAll('.corr-btn').forEach(b => {
     b.classList.toggle('active', b.id === 'cbtn-' + id);
+    b.setAttribute('aria-pressed', String(b.id === 'cbtn-' + id));
   });
   updateCalc();
 }
@@ -1899,14 +1921,43 @@ function renderCalendar(tripsPerMonth, corrId, todH) {
 }
 
 // ── Modal helpers ───────────────────────────────────────────────
+let modalOpener = null;
 function openModal(id) {
-  $('modal-' + id).classList.add('open');
+  const m = $('modal-' + id);
+  modalOpener = document.activeElement;
+  m.inert = false;
+  m.classList.add('open');
   document.body.style.overflow = 'hidden';
+  $('beta-name').focus();
 }
 function closeModal(id) {
-  $('modal-' + id).classList.remove('open');
+  const m = $('modal-' + id);
+  if (!m.classList.contains('open')) return;
+  m.classList.remove('open');
+  m.inert = true; // the closed form must not be reachable with Tab or a screen reader
   document.body.style.overflow = '';
+  if (modalOpener) modalOpener.focus();
 }
+// Keep Tab inside the open form.
+document.addEventListener('keydown', e => {
+  const m = $('modal-beta');
+  if (e.key !== 'Tab' || !m.classList.contains('open')) return;
+  const f = [...m.querySelectorAll('button,input:not([tabindex="-1"]),select,a[href]')]
+    .filter(el => el.offsetParent !== null && !el.disabled);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+// Pause / resume everything that moves by itself.
+let motionPaused = REDUCED;
+function toggleMotion() {
+  motionPaused = !motionPaused;
+  document.documentElement.classList.toggle('paused', motionPaused);
+  document.querySelectorAll('svg').forEach(v => motionPaused ? v.pauseAnimations() : v.unpauseAnimations());
+  $('motion-btn').textContent = motionPaused ? 'Resume animations' : 'Pause animations';
+}
+if (REDUCED) $('motion-btn').style.display = 'none';
 function outsideClose(e, id) {
   if (e.target === $('modal-' + id)) closeModal(id);
 }
@@ -1915,8 +1966,10 @@ document.addEventListener('keydown', e => {
 });
 function heroCapture() {
   const email = $('hero-email');
-  if (!email.value.includes('@')) { email.classList.add('err'); return; }
-  email.classList.remove('err');
+  if (!email.value.includes('@')) {
+    email.classList.add('err'); email.setAttribute('aria-invalid', 'true'); email.focus(); return;
+  }
+  email.classList.remove('err'); email.removeAttribute('aria-invalid');
   openModal('beta');
   setTimeout(() => {
     const bf = $('beta-email');
@@ -1936,8 +1989,11 @@ function betaError(msg) {
 
 async function submitBeta() {
   const email = $('beta-email');
-  if (!email.value.includes('@')) { email.classList.add('err'); return; }
-  email.classList.remove('err');
+  if (!email.value.includes('@')) {
+    email.classList.add('err'); email.setAttribute('aria-invalid', 'true');
+    betaError('Please enter a valid email address.'); email.focus(); return;
+  }
+  email.classList.remove('err'); email.removeAttribute('aria-invalid');
   betaError('');
   if ($('beta-gotcha').value) return; // bot filled the hidden field
   if (!/^https:\/\/formspree\.io\/f\//.test(BETA_FORM_ENDPOINT)) {
@@ -1960,6 +2016,7 @@ async function submitBeta() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     $('beta-form').style.display = 'none';
     $('beta-success').style.display = 'block';
+    $('beta-success').focus();
   } catch (e) {
     betaError("That didn't go through. Please try again in a minute.");
   } finally {
@@ -2000,7 +2057,7 @@ function initMap() {
     const facts = [];
     if (cx.freight) facts.push(`~${cx.freight} freight moves/day`);
     if (cx.transit >= 30) facts.push(`${cx.transit} MAX transits/day`);
-    L.marker([cx.lat, cx.lng], { icon: makeIcon(col) })
+    L.marker([cx.lat, cx.lng], { icon: makeIcon(col), title: cx.name + ', show details' })
       .addTo(map)
       .bindPopup(`<div style="background:#0d0d11;border-radius:8px;padding:10px 14px;
         min-width:170px;font-family:'DM Sans',sans-serif">
