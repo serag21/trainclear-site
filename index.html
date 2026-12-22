@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TrainClear — Know Before the Gates Come Down</title>
-<meta name="description" content="TrainClear shows which Portland rail crossings are blocked by trains — live camera status at SE 12th, SE 11th and SE Division &amp; 7th, possible-freight heads-ups in NW, and honest labels for every crossing.">
+<title>TrainClear — Check the Crossing Before You Go</title>
+<meta name="description" content="TrainClear estimates which Portland rail crossings may be blocked by trains, using public cameras, a trackside detector and transit data, and labels how it knows about each one.">
 <meta name="theme-color" content="#07070a">
-<meta property="og:title" content="TrainClear — Know Before the Gates Come Down">
-<meta property="og:description" content="Live train status at Portland rail crossings. Camera-verified at three SE crossings, honestly labelled everywhere else. Free, no ads, no account.">
+<meta property="og:title" content="TrainClear — Check the Crossing Before You Go">
+<meta property="og:description" content="Train status estimates for Portland rail crossings, each labelled with how we know. Free, no ads, no account.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f08014'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -435,7 +435,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
       </a>
       <div style="display:flex;align-items:center;gap:7px" class="hide-mob">
         <div class="live-badge">
-          <span class="signal-dot" style="width:6px;height:6px"></span>PDX&nbsp;·&nbsp;LIVE
+          <span class="signal-dot" style="width:6px;height:6px"></span>PORTLAND,&nbsp;OR
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:20px">
@@ -461,26 +461,27 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
     <div class="hero-copy">
       <div class="pill rv in" style="margin-bottom:26px;display:inline-flex">
         <span class="signal-dot" style="width:7px;height:7px"></span>
-        <span style="font-weight:500">PORTLAND · iPHONE FIRST</span>
+        <span style="font-weight:500">PORTLAND · iPHONE &amp; ANDROID</span>
       </div>
 
       <h1 class="rv in d1" style="font-size:clamp(1.95rem,4.3vw,3.5rem);font-weight:800;
         line-height:1.08;color:var(--text-primary);margin-bottom:20px">
-        Know before<br>the <span style="color:var(--amber)">gates<br>come down.</span>
+        Check the<br>crossing <span style="color:var(--amber)">before<br>you go.</span>
       </h1>
 
       <p class="rv in d2" style="font-size:clamp(1rem,1.6vw,1.12rem);color:var(--text-secondary);
         line-height:1.7;max-width:540px;margin-bottom:14px">
         TrainClear combines <strong style="color:var(--text-primary)">six public signal feeds</strong> —
         traffic cameras, a trackside detector, Amtrak and TriMet data, road speeds and rider
-        reports — to show which <strong style="color:var(--text-primary)">Portland rail crossings</strong>
-        are blocked, and how sure it is about each one.
+        reports — to estimate which <strong style="color:var(--text-primary)">Portland rail crossings</strong>
+        may be blocked, and label how it knows.
       </p>
       <p class="rv in d2" style="font-size:14px;color:var(--text-muted);
         line-height:1.65;max-width:520px;margin-bottom:30px">
-        <strong style="color:var(--amber)">Live camera status</strong> at SE 12th, SE 11th and
-        SE Division &amp; 7th. Possible-freight heads-ups for NW 9th, 15th and 17th. Clear labels
-        everywhere else — check before you leave.
+        <strong style="color:var(--amber)">Public traffic cameras</strong> at SE 12th and
+        SE Division &amp; 7th (images can lag a few minutes). The SE 11th camera is paused for now.
+        Possible-freight heads-ups for NW 9th, 15th and 17th, and a label on every other crossing
+        saying how we know.
       </p>
 
       <div class="cta-row rv in d3" style="margin-bottom:14px">
@@ -491,16 +492,16 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
         </button>
       </div>
       <p class="rv in d3" style="font-size:12px;color:var(--text-muted)">
-        iPhone first, Android soon after · Free · No ads · No account
+        Coming to iPhone and Android · Free · No ads · No account
       </p>
 
       <div class="hero-stats rv in d4">
-        <div class="hero-stat"><div class="n"><span class="count" data-to="3">0</span></div>
-          <div class="l">crossings on live camera</div></div>
+        <div class="hero-stat"><div class="n"><span class="count" data-to="2">0</span></div>
+          <div class="l">crossings watched by camera</div></div>
         <div class="hero-stat"><div class="n"><span class="count" data-to="6">0</span></div>
-          <div class="l">independent signal feeds</div></div>
-        <div class="hero-stat"><div class="n">24/7</div>
-          <div class="l">always listening</div></div>
+          <div class="l">public signal feeds</div></div>
+        <div class="hero-stat"><div class="n"><span class="count" data-to="13">0</span></div>
+          <div class="l">crossings shown</div></div>
       </div>
       <button type="button" class="motion-btn" id="motion-btn" onclick="toggleMotion()">Pause animations</button>
     </div>
@@ -510,7 +511,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
       aria-label="Example of the TrainClear app: a map of Portland crossings with one crossing's status shown below it">
       <!-- floating signal chips -->
       <div class="float-chip" data-depth="18" style="top:6%;left:-6%">
-        <span class="fc-dot" style="background:var(--amber)"></span>RAILROAD RADIO
+        <span class="fc-dot" style="background:var(--amber)"></span>DETECTOR RADIO
       </div>
       <div class="float-chip" data-depth="30" style="top:24%;right:-10%">
         <span class="fc-dot" style="background:var(--blue)"></span>ODOT CAMERAS
@@ -551,7 +552,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
         <!-- bottom sheet -->
         <div class="phone-sheet">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
-            <span class="chip cleared" id="sim-chip">CLEAR</span>
+            <span class="chip cleared" id="sim-chip">NO TRAIN SEEN</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M18 6L6 18M6 6l12 12" stroke="#54545e" stroke-width="2.4" stroke-linecap="round"/></svg>
           </div>
@@ -572,21 +573,21 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
           </div>
 
           <div class="ps-fade" id="sim-body">
-            <div class="ps-big" id="sim-big" style="color:var(--green)">Clear</div>
+            <div class="ps-big" id="sim-big" style="color:var(--green)">No train seen</div>
             <div style="font-size:12px;color:var(--text-secondary);margin-top:4px" id="sim-sub">
-              camera sees no train</div>
+              in the latest camera image</div>
             <div class="ps-row" id="sim-r1">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="13" rx="3" stroke="#e04040" stroke-width="1.8"/><circle cx="9" cy="19.5" r="1.6" fill="#e04040"/><circle cx="15" cy="19.5" r="1.6" fill="#e04040"/><path d="M4 9.5h16" stroke="#e04040" stroke-width="1.8"/></svg>
-              <span id="sim-r1-txt">UP freight · 24 mph · westbound</span>
+              <span id="sim-r1-txt">Monitored · traffic camera</span>
             </div>
             <div class="ps-row" id="sim-r2">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.2" fill="#f08014"/><path d="M6.3 6.3a8 8 0 000 11.4M17.7 6.3a8 8 0 010 11.4" stroke="#f08014" stroke-width="1.7" stroke-linecap="round"/></svg>
-              <span id="sim-r2-txt">Fused: radio + camera · 12s ago</span>
+              <span id="sim-r2-txt">Camera image · 1 min ago</span>
             </div>
             <div class="ps-detour" id="sim-detour">
               <span style="display:flex;align-items:center;gap:8px">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 20v-6a4 4 0 014-4h9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 6l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Detour via SE Grand Ave overpass</span>
+                Detour: Grand Ave, northbound</span>
               <strong>+1–4 min</strong>
             </div>
             <div style="font-size:11px;color:var(--text-muted);margin-top:12px;
@@ -630,16 +631,16 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 <section id="problem" style="padding:104px 24px 96px">
   <div style="max-width:1020px;margin:0 auto">
     <div class="rv" style="text-align:center;margin-bottom:52px">
-      <div class="label" style="margin-bottom:12px">The Trade-Off</div>
+      <div class="label" style="margin-bottom:12px">The Problem</div>
       <h2 style="font-size:clamp(2rem,4.5vw,3rem);font-weight:800;
         color:var(--text-primary);margin-bottom:12px">
-        Every day, Portland commuters lose.
+        You can't see the train from here.
       </h2>
       <p style="color:var(--text-secondary);font-size:15px;max-width:560px;
         margin:0 auto;line-height:1.65">
         SE Division &amp; 7th alone sees up to <strong style="color:var(--text-primary)">22
         freight and switching movements a day</strong> — plus 67 MAX crossings —
-        with zero warning to anyone rolling up to the gates.
+        and freight runs without a public schedule.
       </p>
     </div>
 
@@ -681,7 +682,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
         <div class="stat-row"><span style="color:var(--text-secondary)">Detour info</span>
           <span class="mono" style="font-size:13px;font-weight:700;color:#ff8080">Guesswork</span></div>
         <div class="stat-row"><span style="color:var(--text-secondary)">Outcome</span>
-          <span style="font-size:13.5px;font-weight:600;color:#ff8080">Late. Again.</span></div>
+          <span style="font-size:13.5px;font-weight:600;color:#ff8080">Unknown</span></div>
       </div>
 
       <div style="display:flex;align-items:center;justify-content:center;padding:0 4px;flex-shrink:0">
@@ -703,9 +704,9 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
             <span class="signal-dot" style="width:6px;height:6px;margin-top:3px"></span>
             <div>
               <div style="font-size:11.5px;font-weight:600;color:var(--amber);margin-bottom:2px">
-                Live · camera shows SE 11th blocked</div>
+                Blocked now · SE Division &amp; 7th</div>
               <div style="font-size:12px;color:var(--text-secondary)">
-                Checked before leaving. Detour via SE Grand Ave overpass ↗</div>
+                Train seen in a traffic-camera image, 1 min ago</div>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
@@ -717,17 +718,17 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
             <svg width="48" height="14" viewBox="0 0 48 14" fill="none" aria-hidden="true">
               <path d="M2 10 Q12 2 24 7 Q36 12 46 5" stroke="#f08014" stroke-width="1.8"
                 fill="none" stroke-dasharray="4 2.5" stroke-linecap="round"/></svg>
-            <span style="font-size:12px;color:var(--amber);font-weight:500">Clear route</span>
+            <span style="font-size:12px;color:var(--amber);font-weight:500">Detours you can choose from</span>
           </div>
         </div>
-        <div class="stat-row"><span style="color:var(--text-secondary)">Warning</span>
-          <span class="mono" style="font-size:13px;font-weight:700;color:var(--amber)">Before you get there</span></div>
+        <div class="stat-row"><span style="color:var(--text-secondary)">Status</span>
+          <span class="mono" style="font-size:13px;font-weight:700;color:var(--amber)">Labelled: how we know</span></div>
         <div class="stat-row"><span style="color:var(--text-secondary)">Wait time</span>
-          <span class="mono" style="font-size:13px;font-weight:700;color:var(--amber)">0 min</span></div>
+          <span class="mono" style="font-size:13px;font-weight:700;color:var(--amber)">Rough estimate</span></div>
         <div class="stat-row"><span style="color:var(--text-secondary)">Detour info</span>
-          <span class="mono" style="font-size:13px;font-weight:700;color:var(--amber)">Named + timed</span></div>
-        <div class="stat-row"><span style="color:var(--text-secondary)">Outcome</span>
-          <span style="font-size:13.5px;font-weight:600;color:var(--amber)">Arrived on time.</span></div>
+          <span class="mono" style="font-size:13px;font-weight:700;color:var(--amber)">Nearby options</span></div>
+        <div class="stat-row"><span style="color:var(--text-secondary)">Certainty</span>
+          <span style="font-size:13.5px;font-weight:600;color:var(--amber)">Can be late or wrong</span></div>
       </div>
     </div>
   </div>
@@ -780,12 +781,11 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 
       <div class="lc-panel">
         <div class="lc-phase-chip"><span class="chip incoming" id="lc-chip">DETECTED</span>
-          <span class="mono" id="lc-time" style="font-size:11px;color:var(--text-muted);margin-left:10px">T−14 MIN</span></div>
-        <h3 class="lc-phase-title" id="lc-title">A detector 9 miles out calls it in.</h3>
+          <span class="mono" id="lc-time" style="font-size:11px;color:var(--text-muted);margin-left:10px">EXAMPLE</span></div>
+        <h3 class="lc-phase-title" id="lc-title">A detector up the line announces a train.</h3>
         <p class="lc-phase-body" id="lc-body">
-          A trackside defect detector keys up on UP's road channel. TrainClear's radio
-          pipeline transcribes the callout in seconds — axle count, direction, speed —
-          long before any gate lights up.
+          A trackside detector up the line announces a passing train. Sometimes that's
+          minutes ahead; sometimes the train never comes this way.
         </p>
       </div>
 
@@ -805,13 +805,13 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
       <div class="label" style="margin-bottom:12px">The Fusion Engine</div>
       <h2 style="font-size:clamp(2rem,4.5vw,3rem);font-weight:800;
         color:var(--text-primary);margin-bottom:12px">
-        Six live signals. One straight answer.
+        Six public signals, cross-checked.
       </h2>
       <p style="color:var(--text-secondary);font-size:15px;max-width:560px;
         margin:0 auto;line-height:1.65">
         No trackside hardware. TrainClear cross-checks independent public feeds,
-        so one signal confirms another — and one camera hit can update an
-        entire corridor of crossings at once.
+        so one signal can support another, and a train seen at one crossing can
+        inform the estimate for its neighbors.
       </p>
     </div>
 
@@ -875,10 +875,9 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.2" fill="#f08014"/><path d="M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7M5.6 5.6a9 9 0 000 12.8M18.4 5.6a9 9 0 010 12.8" stroke="#f08014" stroke-width="1.6" stroke-linecap="round"/></svg>
           </div>
           <div>
-            <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">Railroad radio</h3>
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">Trackside detectors</h3>
             <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">
-              Defect detectors and crew traffic on UP and BNSF road channels,
-              transcribed in real time with speech-to-text. Often the earliest signal there is.</p>
+              Automated defect-detector announcements from trackside detectors.</p>
           </div>
         </div>
       </div>
@@ -888,10 +887,10 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="11" rx="2.5" stroke="#f08014" stroke-width="1.6"/><path d="M15.5 10l6-3v10l-6-3" stroke="#f08014" stroke-width="1.6" stroke-linejoin="round"/></svg>
           </div>
           <div>
-            <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">ODOT traffic cameras</h3>
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">Public traffic cameras</h3>
             <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">
-              Computer vision watches public traffic cameras near the crossings 24/7
-              and confirms trains — and gate states — the moment they're visible.</p>
+              Computer vision looks for trains in public traffic-camera images,
+              which can lag a few minutes.</p>
           </div>
         </div>
       </div>
@@ -903,8 +902,8 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
           <div>
             <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">Amtrak GPS</h3>
             <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">
-              Live locations for the Cascades and Coast Starlight, with per-crossing
-              ETAs computed from actual speed — like the app's "Amtrak GPS verified" badge.</p>
+              Public location data for the Cascades and Coast Starlight, with estimated
+              times per crossing, shown in the app as GPS-tracked.</p>
           </div>
         </div>
       </div>
@@ -929,8 +928,8 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
           <div>
             <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">Traffic congestion</h3>
             <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">
-              Sudden flow anomalies on the streets feeding a crossing corroborate a
-              blockage even when no camera has line-of-sight.</p>
+              Sudden flow anomalies on the streets feeding a crossing can support a
+              blockage estimate even when no camera has line-of-sight.</p>
           </div>
         </div>
       </div>
@@ -956,8 +955,8 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
       <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.6">
         <strong style="color:var(--text-primary)">Corridor propagation:</strong>
         crossings are grouped the way the track actually runs — SE Inner Cluster,
-        SE Hawthorne Corridor, NW Corridor and more. One confirmed sighting projects
-        along the corridor, so all six SE Hawthorne crossings update from a single camera hit.
+        SE Hawthorne Corridor and NW Corridor. A train seen at one crossing is used to
+        estimate its neighbors, and those are labelled Estimated.
       </p>
     </div>
   </div>
@@ -979,8 +978,8 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
       <p style="color:var(--text-secondary);font-size:15px;max-width:540px;
         margin:0 auto;line-height:1.65">
         Every pin is a crossing TrainClear shows in the app — verified FRA coordinates and
-        daily train counts. Three are watched live by camera; the rest are labelled
-        Predicted, Estimated or Not monitored. Tap any pin for details.
+        daily train counts. Two are watched by public cameras (a third camera, at SE 11th,
+        is paused); the rest are labelled Predicted, Estimated or Not monitored. Tap any pin for details.
       </p>
     </div>
 
@@ -990,12 +989,12 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
         <div style="display:flex;align-items:center;gap:8px">
           <div style="width:11px;height:11px;border-radius:50%;background:var(--amber);
             box-shadow:0 0 8px rgba(240,128,20,.6)"></div>
-          <span style="font-size:12.5px;color:var(--text-secondary)">SE Portland · UP Brooklyn Sub (14)</span>
+          <span style="font-size:12.5px;color:var(--text-secondary)">SE Portland · UP Brooklyn Sub (9)</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <div style="width:11px;height:11px;border-radius:50%;background:#4a9eff;
             box-shadow:0 0 8px rgba(74,158,255,.5)"></div>
-          <span style="font-size:12.5px;color:var(--text-secondary)">NW Portland · BNSF / Portland Terminal (5)</span>
+          <span style="font-size:12.5px;color:var(--text-secondary)">NW Portland · BNSF / UP / Portland Terminal (4)</span>
         </div>
       </div>
 
@@ -1124,7 +1123,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
         <div style="font-size:13px;color:var(--text-muted);margin-bottom:5px">Hours lost at this crossing per year</div>
         <div class="big-stat" id="annual-out">12.8</div>
         <div style="font-size:14px;color:var(--amber);margin-top:7px">
-          Checking before you leave, <strong id="annual-back">12.8 hours</strong> of it is dodgeable.
+          Checking before you leave, <strong id="annual-back">12.8 hours</strong> of it might be avoidable.
         </div>
       </div>
 
@@ -1168,7 +1167,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
         </div>
         <div style="display:flex;align-items:center;gap:7px">
           <div class="cal-cell" style="width:11px;height:11px"></div>
-          <span style="font-size:11.5px;color:var(--text-muted)">Clear</span>
+          <span style="font-size:11.5px;color:var(--text-muted)">Not blocked</span>
         </div>
       </div>
       <p style="font-size:11px;color:var(--text-muted);margin-top:12px;line-height:1.6">
@@ -1195,8 +1194,8 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
       <p style="color:var(--text-secondary);font-size:15px;max-width:520px;
         margin:0 auto;line-height:1.65">
         Every crossing and every alert is free. Your location stays on your phone.
-        TrainClear is for planning your route — it is not a safety device, so always obey
-        the gates and signals.
+        TrainClear is for planning your route. It is not a safety device, and it never tells you a
+        crossing is safe. Don't read or touch the app while driving or riding.
       </p>
     </div>
 
@@ -1215,11 +1214,11 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
           </div>
           <div class="check-item">
             <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#f08014" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div style="font-size:13.5px;color:var(--text-secondary)">Live blockage status and alerts</div>
+            <div style="font-size:13.5px;color:var(--text-secondary)">Blockage status and optional alerts</div>
           </div>
           <div class="check-item">
             <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#f08014" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div style="font-size:13.5px;color:var(--text-secondary)">Detours via the nearest bridge or underpass, opened in your maps app</div>
+            <div style="font-size:13.5px;color:var(--text-secondary)">Suggested detours that open in your maps app</div>
           </div>
       </div>
 
@@ -1262,57 +1261,6 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 <div class="divider"></div>
 
 
-<!-- ═══════ B2B STRIP ═════════════════════════════ -->
-<section id="b2b" style="padding:80px 24px;background:linear-gradient(145deg,rgba(240,128,20,.03) 0%,transparent 55%)">
-  <div style="max-width:1020px;margin:0 auto">
-    <div class="rv" style="background:var(--surface);border:1px solid var(--border-2);
-      border-radius:20px;padding:clamp(28px,5vw,48px);position:relative;overflow:hidden">
-      <div style="position:absolute;top:0;right:0;width:220px;height:220px;pointer-events:none;
-        background:radial-gradient(circle at 100% 0%,rgba(240,128,20,.07) 0%,transparent 65%)">
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
-        <div style="flex:1;min-width:280px">
-          <div class="label" style="margin-bottom:14px">For Organizations</div>
-          <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;
-            color:var(--text-primary);margin-bottom:14px">
-            Built for emergency services too.
-          </h2>
-          <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;
-            max-width:500px;margin-bottom:28px">
-            Every second matters when freight stands between a unit and a call.
-            Dispatch centers and fleets can get the same predictions the app gets,
-            so they can route around blockages
-            <strong style="color:var(--text-primary)">as soon as we see them</strong>,
-            instead of finding out at the tracks.
-          </p>
-          <p style="font-size:14px;color:var(--text-primary);margin-bottom:20px">
-            <strong>Business data API &mdash; coming soon.</strong>
-            <span style="color:var(--text-secondary)">Contact us for data access.</span>
-          </p>
-          <a href="mailto:support@lanternlinesoftware.com" class="btn-primary" style="font-size:14px">
-            Contact us →
-          </a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0">
-          <div style="width:130px;height:130px;border-radius:16px;
-            background:rgba(240,128,20,.07);border:1px solid rgba(240,128,20,.15);
-            display:flex;align-items:center;justify-content:center">
-            <svg width="54" height="54" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-              <path d="M30 8L8 48h44L30 8z" stroke="#f08014" stroke-width="2.5" stroke-linejoin="round"/>
-              <path d="M30 28v11" stroke="#f08014" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="30" cy="44" r="2.2" fill="#f08014"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<div class="divider"></div>
-
-
 <!-- ═══════ APP DOWNLOAD ═══════════════════════════ -->
 <section style="padding:88px 24px">
   <div style="max-width:720px;margin:0 auto;text-align:center">
@@ -1320,12 +1268,11 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
       <div class="label" style="margin-bottom:14px">Launching soon</div>
       <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;
         color:var(--text-primary);margin-bottom:12px">
-        iPhone first. Android right after.
+        Coming to iPhone and Android.
       </h2>
       <p style="color:var(--text-secondary);font-size:15px;line-height:1.65;
         max-width:480px;margin:0 auto 36px">
-        TrainClear launches on the App Store first, with Google Play about two weeks
-        later. Join the list and we'll email you the day it's out on your phone.
+        Join the list and we'll email you the day it's out on your phone.
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
         <button class="store-badge" onclick="openModal('beta')">
@@ -1334,7 +1281,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
             <path d="M18.5 5.8c1-1.2 1.6-2.9 1.4-4.6-1.4.1-3 .9-4 2.1-.9 1-1.6 2.7-1.4 4.3 1.5.1 3.1-.7 4-1.8z" fill="#eeeae2"/>
           </svg>
           <span>
-            <span class="sb-top" style="display:block">Coming first to the</span>
+            <span class="sb-top" style="display:block">Coming soon to the</span>
             <span class="sb-name">App Store</span>
           </span>
         </button>
@@ -1346,7 +1293,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
             <path d="M19.1 10.4L5 2.5c-.8-.5-1.6-.4-2 .1l12 12 4.1-4.2z" fill="#2ec06a"/>
           </svg>
           <span>
-            <span class="sb-top" style="display:block">Then on</span>
+            <span class="sb-top" style="display:block">Coming soon to</span>
             <span class="sb-name">Google Play</span>
           </span>
         </button>
@@ -1370,7 +1317,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
             color:var(--text-primary)">TrainClear</span>
         </div>
         <p style="font-size:13px;color:var(--text-muted)">Lanternline Software LLC · Portland, OR</p>
-        <p style="font-size:13px;color:var(--text-muted);margin-top:3px">Launching on iPhone, then Android · 13 crossings</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:3px">Coming to iPhone and Android · 13 crossings</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center">
         <a href="terms.html" style="font-size:13.5px;color:var(--text-muted);
@@ -1397,7 +1344,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
       <p style="font-size:11.5px;color:var(--text-muted);line-height:1.7">
         TrainClear is not affiliated with Union Pacific Railroad, BNSF Railway, Portland Terminal
         Railroad, Amtrak, TriMet, ODOT, or the City of Portland. TrainClear is not a safety device;
-        always obey crossing gates and signals. © 2026 Lanternline Software LLC. All rights reserved.
+        always obey crossing gates and signals. Statuses are estimates and can be late or wrong. © 2026 Lanternline Software LLC. All rights reserved.
       </p>
     </div>
   </div>
@@ -1434,7 +1381,6 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
           <option value="" style="background:var(--surface-2)">I'm a… (select one)</option>
           <option value="commuter" style="background:var(--surface-2)">Daily commuter</option>
           <option value="cyclist" style="background:var(--surface-2)">Cyclist</option>
-          <option value="emergency" style="background:var(--surface-2)">Emergency services</option>
           <option value="business" style="background:var(--surface-2)">Business / fleet</option>
           <option value="curious" style="background:var(--surface-2)">Just curious</option>
         </select>
@@ -1549,18 +1495,18 @@ if (!REDUCED && matchMedia('(pointer:fine)').matches) {
 
 // ── Hero: app simulation state machine ──────────────────────────
 const SIM_STATES = [
-  { chip:'CLEAR',       cls:'cleared',     tp:'6%',  line:'var(--green)',
-    big:'Clear', bigCol:'var(--green)', sub:'camera sees no train',
+  { chip:'NO TRAIN SEEN',     cls:'cleared',     tp:'6%',  line:'var(--green)',
+    big:'No train seen', bigCol:'var(--green)', sub:'in the latest camera image',
     r1:'Monitored · traffic camera', r2:'Camera image · 1 min ago', detour:false },
   { chip:'BLOCKED NOW', cls:'blocked',     tp:'38%', line:'var(--red)',
     big:'Blocked', bigCol:'#ff8080', sub:'freight on the crossing — check a detour',
-    r1:'Camera confirmed · just now', r2:'Typical block here: 5–15 min', detour:true },
+    r1:'Train seen by camera · just now', r2:'Typical block here: 5–15 min', detour:true },
   { chip:'BLOCKED NOW', cls:'blocked',     tp:'70%', line:'var(--red)',
     big:'~6 min', bigCol:'#ff8080', sub:'est. blockage remaining',
     r1:'Blocked for 7 min so far', r2:'Camera · 1 min ago', detour:true },
-  { chip:'CLEARED',     cls:'cleared',     tp:'97%', line:'var(--green)',
-    big:'Clear', bigCol:'var(--green)', sub:'train gone — gates up',
-    r1:'Camera shows the crossing clear', r2:'Status updated · just now', detour:false },
+  { chip:'NO TRAIN SEEN', cls:'cleared',   tp:'97%', line:'var(--green)',
+    big:'No train seen', bigCol:'var(--green)', sub:'in the latest camera image',
+    r1:'Monitored · traffic camera', r2:'Another train can follow', detour:false },
 ];
 let simIdx = 0;
 const $ = id => document.getElementById(id);
@@ -1620,24 +1566,24 @@ new IntersectionObserver(entries => {
 
 // ── Lifecycle scroll-driven animation ───────────────────────────
 const LC_PHASES = [
-  { at:0.00, chip:'DETECTED',  cls:'incoming',    time:'T−14 MIN',
-    title:'A detector up the line calls it in.',
-    body:'North of Portland, a trackside defect detector keys up on the railroad’s radio channel. TrainClear’s radio pipeline transcribes the callout in seconds — direction, speed, length — before the train reaches the NW crossings.' },
-  { at:0.28, chip:'PREDICTED', cls:'approaching', time:'T−8 MIN',
-    title:'The fusion engine does the math.',
-    body:'Speed and distance become an ETA for NW 15th. Your phone buzzes: possible freight in ~8 minutes, not confirmed — some detected trains never come this way. Enough time to pick another route if you want to.' },
-  { at:0.55, chip:'BLOCKED NOW', cls:'blocked',   time:'T±0',
-    title:'Gates down. You’re not there.',
-    body:'Where a public camera can see the tracks — SE 12th, SE 11th, SE Division & 7th — the app shows the blockage live, with a duration estimate and a detour. Elsewhere it says plainly how sure it is.' },
-  { at:0.80, chip:'CLEARED',   cls:'cleared',     time:'T+6 MIN',
-    title:'Tail passes. The corridor flips green.',
-    body:'The moment the tail clears, every crossing in the group updates at once. TrainClear logs the event and keeps listening for the next one — around 24/7.' },
+  { at:0.00, chip:'DETECTED',  cls:'incoming',    time:'EXAMPLE',
+    title:'A detector up the line announces a train.',
+    body:'A trackside detector north of Portland announces a passing train. Sometimes that’s minutes ahead of the NW crossings; sometimes the train never comes this way.' },
+  { at:0.28, chip:'POSSIBLE', cls:'approaching', time:'EXAMPLE',
+    title:'TrainClear estimates a time.',
+    body:'Speed and distance become a rough estimate for NW 15th, shown as “possible freight, not confirmed”. If you turned alerts on, you may get a heads-up.' },
+  { at:0.55, chip:'BLOCKED NOW', cls:'blocked',   time:'EXAMPLE',
+    title:'A train is seen at the crossing.',
+    body:'Where a public camera can see the tracks — SE 12th and SE Division & 7th — the app shows a blockage from the latest image, with a rough duration and detour options. Images can lag a few minutes. Elsewhere it is an estimate, and labelled that way.' },
+  { at:0.80, chip:'NO TRAIN SEEN',   cls:'cleared',     time:'EXAMPLE',
+    title:'The train is no longer seen.',
+    body:'The status changes to “no train seen”. That describes our data, not whether it is safe to cross: another train can follow. Always obey the gates and signals.' },
 ];
 const LC_NODES = [
-  { pos:5,  lbl:'DETECTED',  time:'radio callout' },
-  { pos:36, lbl:'PREDICTED', time:'alert sent' },
-  { pos:64, lbl:'BLOCKED',   time:'gates down' },
-  { pos:93, lbl:'CLEARED',   time:'corridor green' },
+  { pos:5,  lbl:'DETECTED',  time:'by a detector' },
+  { pos:36, lbl:'POSSIBLE',  time:'heads-up' },
+  { pos:64, lbl:'BLOCKED',   time:'train seen' },
+  { pos:93, lbl:'PASSED',    time:'no longer seen' },
 ];
 (function buildLcNodes() {
   const track = $('lc-track');
@@ -1722,7 +1668,7 @@ onScroll();
 
 // ── Fusion diagram ──────────────────────────────────────────────
 const FUSION_SOURCES = [
-  { lbl:'RAILROAD RADIO',  sub:'UP · BNSF channels',    y:44  },
+  { lbl:'DETECTOR RADIO',  sub:'defect detectors',      y:44  },
   { lbl:'ODOT CAMERAS',    sub:'computer vision',        y:107 },
   { lbl:'AMTRAK GPS',      sub:'Cascades · Starlight',   y:170 },
   { lbl:'TRIMET GTFS-RT',  sub:'MAX Orange Line',        y:233 },
@@ -1999,7 +1945,7 @@ async function submitBeta() {
   betaError('');
   if ($('beta-gotcha').value) return; // bot filled the hidden field
   if (!/^https:\/\/formspree\.io\/f\//.test(BETA_FORM_ENDPOINT)) {
-    betaError('Beta sign-ups open very soon. Please check back in a few days.');
+    betaError('Sign-ups aren’t open yet. Please check back soon.');
     return;
   }
   const btn = $('beta-submit');

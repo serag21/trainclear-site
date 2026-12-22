@@ -85,7 +85,7 @@ footer a{color:var(--text-muted);text-decoration:underline}
 <main id="main" tabindex="-1">
   <div class="label">Legal</div>
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective: October 7, 2026 · Last updated: December 14, 2026</p>
+  <p class="meta">Effective: October 7, 2026 · Last updated: December 22, 2026</p>
 
   <div class="summary">
     <p><strong>Plain-English summary</strong> (the full policy below governs): We collect as
@@ -136,7 +136,7 @@ footer a{color:var(--text-muted);text-decoration:underline}
   example after you uninstall), we clear it.</p>
 
   <h3>1.3 Crossing reports</h3>
-  <p>If you submit a report ("train here" / "all clear"), we store the crossing, the report
+  <p>If you submit a report ("train here" / "no train here"), we store the crossing, the report
   type, the time, and, if you choose, whether it was a freight or passenger train. A copy
   visible to other app users contains no identifier at all. A separate, non-public copy
   carries a random per-install report token, used only to tell a second, different
@@ -174,6 +174,12 @@ footer a{color:var(--text-muted);text-decoration:underline}
   <p>If you sign up for beta news on this website, we receive the name, email address and
   role (such as commuter or cyclist) you enter, through our form provider (Formspree), and
   use them only to send you TrainClear beta invites and launch news.</p>
+  <h3>1.9 Visiting this website</h3>
+  <p>This website sets no cookies and runs no analytics or advertising. Like any website, its
+  pages reach you through other companies, which receive your IP address and basic browser
+  details in order to deliver them: GitHub Pages (hosting), Google Fonts (fonts), and, on the
+  home page, OpenStreetMap (map images) and unpkg (map software). We don't receive or keep that
+  information.</p>
 
   <h2 id="p2">2. What We Do NOT Collect</h2>
   <ul>
@@ -204,14 +210,14 @@ footer a{color:var(--text-muted);text-decoration:underline}
   <p>TrainClear's predictions are built from public and licensed feeds that do not involve
   your personal data:</p>
   <ul>
-    <li><strong>Publicly broadcast railroad radio</strong> (unencrypted defect-detector and
-    road-channel audio). No user data is sent to or received from these sources.</li>
+    <li><strong>Publicly broadcast railroad radio</strong> (automated trackside
+    defect-detector announcements). No user data is sent to or received from these sources.</li>
     <li><strong>Public ODOT/City of Portland traffic cameras.</strong> These cameras show
     public roadways and may incidentally capture vehicles or pedestrians in public view. We
-    process this imagery automatically to detect trains and gate states; we do not use it
+    process this imagery automatically to detect trains; we do not use it
     to identify individuals, read plates, or track anyone.</li>
-    <li><strong>Amtrak public train-location API</strong> and <strong>TriMet public GTFS-RT
-    feeds.</strong> No user data is exchanged.</li>
+    <li><strong>Public Amtrak train-location data</strong> (through a third-party service) and
+    <strong>TriMet public GTFS-RT feeds.</strong> No user data is exchanged.</li>
     <li><strong>Licensed commercial traffic-flow data.</strong> Aggregate road-speed data;
     no TrainClear user data is provided to these vendors.</li>
   </ul>
@@ -246,7 +252,7 @@ footer a{color:var(--text-muted);text-decoration:underline}
     <tr><th>Data</th><th>Retention</th></tr>
     <tr><td>Precise location</td><td>Not stored</td></tr>
     <tr><td>Push token + notification settings</td><td>Until you turn off notifications or request deletion. Tokens the push service reports as invalid are cleared automatically</td></tr>
-    <tr><td>Crossing reports</td><td>Retained without personal identifiers to measure accuracy</td></tr>
+    <tr><td>Crossing reports</td><td>Retained with only the random report token described in 1.3, to measure accuracy</td></tr>
     <tr><td>Usage events (Google Analytics)</td><td>Per our Google Analytics data-retention setting, no longer than 14 months</td></tr>
     <tr><td>Email</td><td>Until you ask us to delete it or unsubscribe</td></tr>
   </table>
